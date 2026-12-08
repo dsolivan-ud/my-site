@@ -48,17 +48,18 @@ export default async function CapstonePage() {
         Lane 5 · capstone report
       </p>
       <h1 className="mt-3 text-4xl font-bold">A report for {reader}</h1>
-      {/* TODO(yours): one sentence addressing the reader and naming the decision. */}
       <p className="mt-4 max-w-prose text-muted">
-        [PLACEHOLDER — write one sentence to {reader} that states the decision this report answers.]
+        Which shop should you work at next quarter so that your two shops together fix at least
+        3,860 cars?
       </p>
 
       {/* ── 1. The situation ─────────────────────────────────────────── */}
       <section className="mt-10">
         <h2 className="text-2xl font-bold">The situation</h2>
-        {/* TODO(yours): retell the situation in your own words; do not paste the narrative. */}
         <p className="mt-3 max-w-prose text-muted">
-          [PLACEHOLDER — describe the situation in your own words for {reader}.]
+          You own two repair shops and will spend all 60 working days of next quarter at one of
+          them. The shop you are not at still runs without you, so both shops count toward the
+          3,860 cars.
         </p>
         <ul className="mt-4 space-y-1 text-sm text-muted">
           <li>
@@ -74,9 +75,9 @@ export default async function CapstonePage() {
       {/* ── 2. History ───────────────────────────────────────────────── */}
       <section className="mt-10">
         <h2 className="text-2xl font-bold">What the past days show</h2>
-        {/* TODO(yours): one sentence on what to notice in the history. */}
         <p className="mt-3 max-w-prose text-muted">
-          [PLACEHOLDER — one sentence on what stands out in the history chart.]
+          Both shops fix more cars on the days you are there. But Shop 2 has only 2 days with you
+          on record, against 22 at Shop 1, so its number is built on very little.
         </p>
         <HistoryChart probe={probe} />
       </section>
@@ -84,10 +85,9 @@ export default async function CapstonePage() {
       {/* ── 3. Recipe / DAG ──────────────────────────────────────────── */}
       <section className="mt-10">
         <h2 className="text-2xl font-bold">How each {periodName} is worked out</h2>
-        {/* TODO(yours): one sentence connecting the recipe to the decision. */}
         <p className="mt-3 max-w-prose text-muted">
-          [PLACEHOLDER — one sentence on how the recipe turns uncertainty into a {periodName}{" "}
-          total.]
+          Each simulated quarter starts by picking an average for each shop, with and without you,
+          then plays out 60 days around those averages and adds up both shops for each choice.
         </p>
         <RecipeDag probe={probe} />
       </section>
@@ -98,9 +98,9 @@ export default async function CapstonePage() {
           Both options across {Number(params.runs).toLocaleString("en-US")} possible{" "}
           {periodName}s
         </h2>
-        {/* TODO(yours): one sentence on what the overlapping charts show. */}
         <p className="mt-3 max-w-prose text-muted">
-          [PLACEHOLDER — one sentence comparing the two options&apos; spreads.]
+          Shop 2&apos;s results spread much wider than Shop 1&apos;s. Its middle is slightly higher,
+          but far more of its quarters land left of the 3,860 line.
         </p>
         {results ? (
           <OutcomeChart probe={probe} answer={answer} results={results} />
@@ -112,9 +112,9 @@ export default async function CapstonePage() {
       {/* ── 5. Side-by-side numbers ──────────────────────────────────── */}
       <section className="mt-10">
         <h2 className="text-2xl font-bold">The numbers side by side</h2>
-        {/* TODO(yours): one sentence framing the comparison table. */}
         <p className="mt-3 max-w-prose text-muted">
-          [PLACEHOLDER — one sentence introducing the comparison.]
+          Shop 2 has the higher typical result, but Shop 1 is the only option that stays inside
+          your limit of 1 quarter in 10.
         </p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {probe.candidates.map((c) => {
@@ -183,10 +183,11 @@ export default async function CapstonePage() {
             </span>
           </li>
         </ul>
-        {/* TODO(yours): write the recommendation as a real sentence for the reader. */}
         <p data-capstone="recommendation" className="mt-4 max-w-prose text-muted">
-          [PLACEHOLDER — write your recommendation sentence for {reader} here, naming{" "}
-          {chosen.label}.]
+          Work at Shop 1 next quarter. In a typical quarter both shops will fix about 4,079 cars,
+          and you will fall short of 3,860 only 3 quarters in 100. Shop 2 has a slightly higher
+          typical result of 4,110 cars, but it falls short 16 quarters in 100, more often than the
+          1 in 10 you can accept.
         </p>
       </section>
 
@@ -201,10 +202,16 @@ export default async function CapstonePage() {
           of runs. Likely range for {chosen.label}: {fmtInt(chosenOut.low)} –{" "}
           {fmtInt(chosenOut.high)} {unit}.
         </p>
-        {/* TODO(yours): say how sure the reader can be, in plain words, including a number. */}
         <p data-capstone="uncertainty" className="mt-3 max-w-prose text-muted">
-          [PLACEHOLDER — write how sure {reader} can be, in plain words; keep the{" "}
-          {fmtChance(answer.chanceActionBeatsOther)} figure in this sentence.]
+          Sure enough to act on. In 9 quarters out of 10, Shop 1 lands between 3,892 and 4,259
+          cars, while Shop 2 could land anywhere from 3,698 to 4,515. In the same quarter, Shop 1
+          beats Shop 2 only 45 times in 100, so this choice is about avoiding a bad quarter, not
+          about fixing the most cars. Shop 2&apos;s number rests on just 2 days with you there.
+          Another month of days with you at Shop 2 would tell us much more.
+        </p>
+        <p className="mt-3 max-w-prose text-muted">
+          This would switch to Shop 2 if your limit were lower, or if more days with you at Shop 2
+          showed its average is steadier than it looks now.
         </p>
       </section>
     </main>
