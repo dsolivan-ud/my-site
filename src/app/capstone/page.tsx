@@ -57,9 +57,8 @@ export default async function CapstonePage() {
       <section className="mt-10">
         <h2 className="text-2xl font-bold">The situation</h2>
         <p className="mt-3 max-w-prose text-muted">
-          You own two repair shops and will spend all 60 working days of next quarter at one of
-          them. The shop you are not at still runs without you, so both shops count toward the
-          3,860 cars.
+          You own two repair shops and have to decide what shop to work at next quarter. The shop you are not at still runs without you, so both shops count toward the
+          3,860 car goal.
         </p>
         <ul className="mt-4 space-y-1 text-sm text-muted">
           <li>
@@ -77,7 +76,7 @@ export default async function CapstonePage() {
         <h2 className="text-2xl font-bold">What the past days show</h2>
         <p className="mt-3 max-w-prose text-muted">
           Both shops fix more cars on the days you are there. But Shop 2 has only 2 days with you
-          on record, against 22 at Shop 1, so its number is built on very little.
+          on record.
         </p>
         <HistoryChart probe={probe} />
       </section>
@@ -99,7 +98,7 @@ export default async function CapstonePage() {
           {periodName}s
         </h2>
         <p className="mt-3 max-w-prose text-muted">
-          Shop 2&apos;s results spread much wider than Shop 1&apos;s. Its middle is slightly higher,
+          Shop 2's results spread much wider than Shop 1's. Its middle is slightly higher,
           but far more of its quarters land left of the 3,860 line.
         </p>
         {results ? (
@@ -203,10 +202,10 @@ export default async function CapstonePage() {
           {fmtInt(chosenOut.high)} {unit}.
         </p>
         <p data-capstone="uncertainty" className="mt-3 max-w-prose text-muted">
-          Sure enough to act on. In 9 quarters out of 10, Shop 1 lands between 3,892 and 4,259
+          Sure enough to make a decision on. Shop 1 likely lands between 3,892 and 4,259
           cars, while Shop 2 could land anywhere from 3,698 to 4,515. In the same quarter, Shop 1
           beats Shop 2 only 45 times in 100, so this choice is about avoiding a bad quarter, not
-          about fixing the most cars. Shop 2&apos;s number rests on just 2 days with you there.
+          about fixing the most cars. Shop 2's number rests on just 2 days with you there.
           Another month of days with you at Shop 2 would tell us much more.
         </p>
         <p className="mt-3 max-w-prose text-muted">
